@@ -2,6 +2,8 @@
 
 # HyperChargeLimit
 
+English description: see the [English](#english) section at the bottom of this README.
+
 HyperOS の「バッテリー保護」が固定している充電上限 (80%) を、
 好きな値 (20〜100%、スライダーで設定) に変更する LSPosed モジュール。
 Kotlin + Modern Xposed API (libxposed) 102 で実装。
@@ -61,3 +63,72 @@ Kotlin + Modern Xposed API (libxposed) 102 で実装。
    (スライダーを離した時点で保存される)
 5. 設定 → バッテリー → バッテリー保護 を ON にする
    (既に ON の場合は OFF→ON し直すとすぐ反映される)
+
+---
+
+## English
+
+# HyperChargeLimit
+
+An LSPosed module that changes the charging limit fixed at 80% by HyperOS's
+"Battery protection" to any value you like (20-100%, set with a slider).
+Implemented in Kotlin with the Modern Xposed API (libxposed) 102.
+
+## What's new in v1.4.0
+- Changed the launcher icon background from white to black
+- The settings screen now follows the system language
+  (shown in English on English systems; Japanese by default)
+
+## What's new in v1.3.9
+- Icon only: based on v1.3.3, the icon was redrawn to resemble a
+  battery-and-lightning-bolt illustration, still as a vector (VectorDrawable)
+  like the original (white background). No functional changes from v1.3.3
+
+## What's new in v1.3.3
+- The settings screen now follows the system light/dark mode
+  (background, text and slider colours switch; pure black in dark mode
+  for AMOLED)
+
+## What's new in v1.3.2
+- Fixed settings not actually being saved (the app could also crash).
+  Writes to Settings.System are rejected for ordinary apps by an Android
+  restriction, so storage was changed to the module's own storage plus a
+  ContentProvider. The "modify system settings" permission is no longer
+  needed either
+
+## What's new in v1.3.1
+- Proactive application is now decided from "the mode the set hook last
+  observed" instead of the return value of getMiChargePath. Device logs
+  showed get returns a different format ("16") than set, so in v1.3
+  proactive application was always being skipped
+
+## License / Credits
+- This project is released under the Apache License 2.0
+  (see the LICENSE file included in the repository for the full text)
+- The module's code is an original implementation. The charge-control
+  value encoding (storing the limit % in the upper bits) is based on the
+  method known from HyperSmartCharge
+- The icon was redrawn in vector form based on a free illustration
+  from Pngtree
+  (https://pngtree.com/freepng/full-battery-charging-icon-with-lightning-bolt-power-symbol_24345457.html)
+- Dependency: libxposed API (Apache License 2.0), used as compileOnly
+
+Requirements:
+- The device has the "Battery protection" (charging limit) feature
+  (models where Settings → Battery → Battery protection is shown)
+- An API 102-capable LSPosed framework
+
+Tested on: Xiaomi 17 Ultra, HyperOS 3
+
+## How to use
+
+1. Install the APK
+2. Enable the module in the LSPosed manager and select
+   **Security Center** (`com.miui.securitycenter`) in its scope
+   (already declared as the recommended scope in scope.list)
+3. Reboot the device (or force-stop Security Center and reopen it)
+4. Open the "HyperChargeLimit" app and set the limit with the slider
+   (the value is saved when you release the slider)
+5. Turn on Settings → Battery → Battery protection
+   (if it is already ON, toggling it OFF → ON applies the new value
+   right away)
