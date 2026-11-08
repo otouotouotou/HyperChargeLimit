@@ -2,4 +2,8 @@
 <resources>
     <string name="app_name">HyperChargeLimit</string>
     <string name="xposed_description">HyperOS のバッテリー保護の充電上限%を好きな値に変更します (セキュリティセンターが対象)</string>
+    <string name="status_hint">スライダーを離すと保存されます</string>
+    <string name="saved">保存しました: 上限 %1$d%%</string>
+    <string name="save_failed">保存に失敗しました: %1$s: %2$s</string>
+    <string name="description" formatted="false">\n使い方:\n1. LSPosed マネージャーでこのモジュールを有効化し、スコープで「セキュリティセンター」を選ぶ\n2. 端末を再起動 (またはセキュリティセンターを強制停止)\n3. 設定 → バッテリー → バッテリー保護 を ON にする\n4. この画面のスライダーで上限%を決める\n\nHyperOS 純正の 80% 固定リミットを、ここで決めた値に差し替えます。値を変えたら、バッテリー保護を OFF→ON し直すとすぐ反映されます。(スライダーを離した時点で保存されます)</string>
 </resources>

@@ -28,6 +28,9 @@ import android.widget.TextView
  *
  * v1.3.3: UI がシステムのライト/ダークに追従する
  * (背景・文字・スライダーの色を切り替え、ダーク時は AMOLED 向け真っ黒)
+ *
+ * v1.4.0: アイコン背景を黒に変更。画面の文案を文字列リソースに移し、
+ * システム言語が英語の場合は英語で表示する (values-en)
  */
 class MainActivity : Activity() {
 
@@ -96,7 +99,7 @@ class MainActivity : Activity() {
 
         statusLabel = TextView(this).apply {
             textSize = 14f
-            text = "スライダーを離すと保存されます"
+            text = getString(R.string.status_hint)
             setTextColor(colorSub)
         }
         root.addView(statusLabel)
@@ -104,15 +107,8 @@ class MainActivity : Activity() {
         val desc = TextView(this).apply {
             textSize = 15f
             setTextColor(colorText)
-            text = "\n使い方:\n" +
-                "1. LSPosed マネージャーでこのモジュールを有効化し、" +
-                "スコープで「セキュリティセンター」を選ぶ\n" +
-                "2. 端末を再起動 (またはセキュリティセンターを強制停止)\n" +
-                "3. 設定 → バッテリー → バッテリー保護 を ON にする\n" +
-                "4. この画面のスライダーで上限%を決める\n\n" +
-                "HyperOS 純正の 80% 固定リミットを、ここで決めた値に差し替えます。" +
-                "値を変えたら、バッテリー保護を OFF→ON し直すとすぐ反映されます。" +
-                "(スライダーを離した時点で保存されます)"
+            // 文案はリソース (values / values-en) に置き、システム言語で切り替える (v1.4.0)
+            text = getString(R.string.description)
         }
         root.addView(desc)
 
@@ -144,10 +140,11 @@ class MainActivity : Activity() {
     private fun savePercent(percent: Int) {
         try {
             ConfigStore.putPercent(this, percent)
-            statusLabel.text = "保存しました: 上限 ${percent}%"
+            statusLabel.text = getString(R.string.saved, percent)
         } catch (e: Exception) {
             // 保存の失敗でアプリを落とさない (v1.3.1 までの教訓)
-            statusLabel.text = "保存に失敗しました: ${e.javaClass.simpleName}: ${e.message}"
+            statusLabel.text =
+                getString(R.string.save_failed, e.javaClass.simpleName, e.message ?: "")
         }
     }
 

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HyperChargeLimit</string>
+    <string name="xposed_description">Replaces the HyperOS battery-protection charge limit with any value you choose (targets Security Center)</string>
+    <string name="status_hint">Saved when you release the slider</string>
+    <string name="saved">Saved: limit %1$d%%</string>
+    <string name="save_failed">Failed to save: %1$s: %2$s</string>
+    <string name="description" formatted="false">\nHow to use:\n1. Enable this module in the LSPosed manager and select "Security Center" in its scope\n2. Reboot the device (or force-stop Security Center)\n3. Turn on Settings → Battery → Battery protection\n4. Set the limit with the slider on this screen\n\nThis replaces HyperOS\'s fixed 80% battery-protection limit with the value you choose here. After changing the value, toggle Battery protection OFF → ON to apply it right away. (The value is saved when you release the slider.)</string>
+</resources>
