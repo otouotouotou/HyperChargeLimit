@@ -33,6 +33,11 @@ Kotlin + Modern Xposed API (libxposed) 102 で実装。
   実機ログで get の戻り値が set と別形式 ("16") だと判明し、
   v1.3 では能動適用が常にスキップされていたため
 
+## 免責事項
+本モジュールは無保証で提供されます。使用は自己責任で
+お願いします。本モジュールの使用によって生じた不具合・損害に
+ついて、作者は責任を負いません。
+
 ## ライセンス・出典
 - 本プロジェクトは Apache License 2.0 の下で公開しています
   (全文は同梱の LICENSE ファイルを参照)
@@ -101,6 +106,11 @@ Implemented in Kotlin with the Modern Xposed API (libxposed) 102.
   observed" instead of the return value of getMiChargePath. Device logs
   showed get returns a different format ("16") than set, so in v1.3
   proactive application was always being skipped
+
+## Disclaimer
+This module is provided "as is", without any warranty. Use it
+at your own risk. The author takes no responsibility for any
+damage or malfunction caused by using this module.
 
 ## License / Credits
 - This project is released under the Apache License 2.0
