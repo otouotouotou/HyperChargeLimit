@@ -43,7 +43,8 @@ Kotlin + Modern Xposed API (libxposed) 102 で実装。
   (全文は同梱の LICENSE ファイルを参照)
 - 本モジュールのコードは独自実装。充電制御の値エンコード
   (上限% を上位ビットに格納する方式) は、
-  HyperSmartCharge で知られた手法を参考にした
+  HyperSmartCharge ([buffcow](https://github.com/buffcow/HyperSmartCharge),
+  Apache License 2.0) で知られた手法を参考にした
 - アイコンは Pngtree のフリー素材イラストを基に、ベクター形式で描き直したもの
 - 
   (https://pngtree.com/freepng/full-battery-charging-icon-with-lightning-bolt-power-symbol_24345457.html)
@@ -117,7 +118,8 @@ damage or malfunction caused by using this module.
   (see the LICENSE file included in the repository for the full text)
 - The module's code is an original implementation. The charge-control
   value encoding (storing the limit % in the upper bits) is based on the
-  method known from HyperSmartCharge
+  method known from HyperSmartCharge by [buffcow](https://github.com/buffcow/HyperSmartCharge)
+  (Apache License 2.0)
 - The icon was redrawn in vector form based on a free illustration
   from Pngtree
   (https://pngtree.com/freepng/full-battery-charging-icon-with-lightning-bolt-power-symbol_24345457.html)
